@@ -2,18 +2,11 @@
 
 Scope: `/Users/zoro/company/paiptree-news-rss-auto`
 
-## Mandatory Start
+## Task Context
 
-For any collection, workflow, monitoring, upload, or documentation work, read these first:
+For local collection, workflow, or documentation fixes, start with the relevant code and the README sections that describe it. For workflow work, inspect the workflow files currently present under `.github/workflows/` and the scripts they call, including `rss_scraper.py` when applicable.
 
-1. `/Users/zoro/company/paiptree-news-rss-auto/README.md`
-2. `/Users/zoro/vault/_index/map.md`
-3. `/Users/zoro/vault/company/systems/paiptree-news-rss-auto-monitoring.md`
-
-For workflow changes, also read:
-
-1. `/Users/zoro/company/paiptree-news-rss-auto/.github/workflows/news.yml`
-2. `/Users/zoro/company/paiptree-news-rss-auto/rss_scraper.py`
+For monitoring ownership, runner changes, upload boundaries, or cross-system operating decisions, read `/Users/zoro/vault/_index/map.md` and `/Users/zoro/vault/company/systems/paiptree-news-rss-auto-monitoring.md`. If those dependencies emerge during a local task, consult the canonical context before changing the boundary.
 
 ## Operating Boundary
 
@@ -21,7 +14,7 @@ This repo is the execution engine for Paiptree news RSS collection.
 
 Current baseline:
 
-- GitHub Actions cron is the primary runner.
+- The scheduled collector workflow was removed from the current repository in commit `e12dc6e`. Check the present workflow files and, when live status matters, guarded GitHub Actions evidence before claiming that a scheduled runner is active. README and vault descriptions may retain the earlier cron design.
 - Naver News RSS and Google News RSS keyword feeds are the source.
 - `dist/news_payload.json` is the scrape success artifact.
 - Upload targets `${PAIPTREE_API_URL}/api/batch/collect-news`.
