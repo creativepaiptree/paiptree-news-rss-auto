@@ -1,10 +1,12 @@
 # 🗞️ Paiptree News RSS Auto Collector
 
-Paiptree 관련 뉴스를 정기 수집해 payload로 정규화한 뒤, Paiptree API를 통해 DB에 적재하는 GitHub Actions 기반 수집 작업입니다.
+Paiptree 관련 뉴스를 수집해 payload로 정규화한 뒤, Paiptree API를 통해 DB에 적재하는 수집 작업입니다.
+
+> 정기(cron) 수집 워크플로우 `.github/workflows/news.yml`은 이 저장소에서 제거되었습니다(커밋 `e12dc6e`). 지금 저장소에 있는 워크플로우는 수동 실행 전용 `initial-collection.yml` 하나입니다. 아래에서 정기 실행을 말하는 부분은 제거 이전의 설계입니다.
 
 ## 현재 운영 원칙
 
-- 본선 실행 주체: GitHub Actions cron
+- 실행: 저장소에는 수동 실행 워크플로우만 있습니다(정기 워크플로우는 제거됨)
 - 수집 대상: Naver News RSS + Google News RSS 키워드 검색 결과
 - 적재 대상: `PAIPTREE_API_URL` 뒤의 뉴스 수집 API (`/api/batch/collect-news`)
 - 인증 방식: `NEWS_INGEST_SECRET` 헤더 기반 서버 검증
@@ -14,7 +16,7 @@ Paiptree 관련 뉴스를 정기 수집해 payload로 정규화한 뒤, Paiptree
 
 ## 🔄 자동화 시스템
 
-- 실행 시간: 매일 오전 8시 (KST) = UTC 23:00
+- 실행 시간: 제거된 정기 워크플로우 기준 매일 오전 8시 (KST) = UTC 23:00
 - 수집 소스: 주요 RSS 피드 8개
   - 네이버 뉴스 RSS 4개
   - Google News RSS 4개
@@ -36,8 +38,8 @@ Paiptree 관련 뉴스를 정기 수집해 payload로 정규화한 뒤, Paiptree
 
 ## 실제 운영 구조
 
-### 정기 수집 워크플로우
-- 파일: `.github/workflows/news.yml`
+### 정기 수집 워크플로우 (제거됨)
+- 파일: `.github/workflows/news.yml` (커밋 `e12dc6e`에서 제거, 아래는 제거 이전의 역할)
 - 역할:
   1. Python 환경 준비
   2. `rss_scraper.py` 실행
@@ -89,8 +91,17 @@ Paiptree 관련 뉴스를 정기 수집해 payload로 정규화한 뒤, Paiptree
 
 ## 수동 실행
 
-- GitHub Actions 탭에서 `Paiptree News Collector` 워크플로우를 수동 실행 가능
-- 초기 적재가 필요하면 `📚 Paiptree News Initial Collection` 워크플로우를 별도로 실행
+- GitHub Actions 탭에서 `📚 Paiptree News Initial Collection` 워크플로우를 수동 실행 (모드 `initial` 또는 `recent`)
+- `Paiptree News Collector`(정기 워크플로우)는 제거되어 더 이상 실행할 수 없습니다
+
+## 로컬 실행
+
+```sh
+pip install -r requirements.txt
+python3 rss_scraper.py
+```
+
+- RSS를 수집해 `dist/news_payload.json`과 `news_data.csv`를 만듭니다. 이 스크립트는 업로드하지 않습니다(업로드는 워크플로우의 별도 단계).
 
 ## 로그 확인
 
